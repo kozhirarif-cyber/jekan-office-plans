@@ -194,9 +194,10 @@ More plants can be added from **Modify › Add to the design**.
 
 ## 5. The L-shaped sofa with chaise
 
-An option for Design 1 only (**Modify › Sofa and chairs › Sofa**). It fits into the window
-corner of the glass-door wall: two seats along the balcony glass, and a chaise leg along the
-window wall toward the bookshelf with the corner seat, one extra seat and the open chaise end.
+The default sofa on a fresh browser visit, and an option for Design 1 only (**Modify › Sofa
+and chairs › Sofa**). It fits into the window corner of the glass-door wall: two seats along
+the balcony glass, and a chaise leg along the window wall toward the bookshelf with the corner
+seat, one extra seat and the open chaise end. The table chairs default to Walnut lounge chairs.
 The corner plant is taken away and the chair on the chaise side is put away; the coffee table
 moves in front of the long-side seats.
 

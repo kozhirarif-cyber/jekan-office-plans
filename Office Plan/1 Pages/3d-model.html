@@ -279,12 +279,12 @@ output{font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums}
       <label for="sofa-style" class="inl stylepick" id="sofa-wrap">Sofa
         <select id="sofa-style">
           <option value="three">3-seat sofa</option>
-          <option value="chaise">L-shaped sofa with chaise</option>
+          <option value="chaise" selected>L-shaped sofa with chaise</option>
         </select>
       </label>
       <label for="chair-style" class="inl stylepick">Table chairs
         <select id="chair-style">
-          <option value="lounge">Walnut lounge chair</option>
+          <option value="lounge" selected>Walnut lounge chair</option>
           <option value="armchair">Cream armchair</option>
           <option value="steel">Steel and leather chair</option>
           <option value="tub">Leather tub chair</option>
@@ -577,7 +577,7 @@ const CHAIR_STYLES={
 };
 const CHAIR_DEFAULT_STYLE='lounge';
 let chairStyle=CHAIR_DEFAULT_STYLE;
-let sofaStyle='three'; // 'three' = 3-seat sofa, 'chaise' = L-shaped sofa with chaise
+let sofaStyle='chaise'; // 'three' = 3-seat sofa, 'chaise' = L-shaped sofa with chaise
 const TABLE_CENTRE_FROM_WALL=1.6;
 const D2_TABLE_OFF=-0.7;
 const D3_TABLE_OFF=-0.5; // Design 3: lounge centred 2.0 m from the window wall, along the corridor wall // Design 2: guest corner centred 1.8 m from the window wall, along the balcony glass
@@ -646,6 +646,7 @@ const DEFAULTS3={
   chairS:chairDef(1,CHAIR_DEFAULT_STYLE,3)
 };
 const DEF_BY={1:DEFAULTS1,2:DEFAULTS2,3:DEFAULTS3};
+computeSofaDefaults();
 const DESIGN_NAMES={2:'Design 1 · CEO ops office (main)',1:'Design 2 · Lounge office',3:'Design 3 · Command desk'}; // shown order: CEO ops, Lounge, Command
 const DESIGN_ONLY={desk:[1],opsdesk:[2,3],tv:[2,3],sidetable:[2,3]};
 let design=2,DEFAULTS=DEF_BY[design];
