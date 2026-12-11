@@ -665,7 +665,7 @@ try{
     if(FLOOR_DESIGNS[saved.floorDesign])floorDesign=saved.floorDesign;
     if(saved.locks)Object.keys(saved.locks).forEach(k=>{if(saved.locks[k])locks[k]=true;});
     if(['up','down','photo'].includes(saved.blindMode))savedBlind=saved.blindMode;   // blindMode is declared further down
-    if(['L','chaise'].includes(saved.sofaStyle)){sofaStyle='chaise';computeSofaDefaults();[1,2,3].forEach(d=>['sofa','table','chairN','chairS'].forEach(k=>{LAY[d][k]=JSON.parse(JSON.stringify(DEF_BY[d][k]));}));}
+    if(['three','L','chaise'].includes(saved.sofaStyle)){sofaStyle=saved.sofaStyle==='three'?'three':'chaise';computeSofaDefaults();[1,2,3].forEach(d=>['sofa','table','chairN','chairS'].forEach(k=>{LAY[d][k]=JSON.parse(JSON.stringify(DEF_BY[d][k]));}));}
     if(CHAIR_STYLES[saved.chairStyle]){chairStyle=saved.chairStyle;[1,2,3].forEach(d=>{DEF_BY[d].chairN=chairDef(-1,chairStyle,d);DEF_BY[d].chairS=chairDef(1,chairStyle,d);LAY[d].chairN=JSON.parse(JSON.stringify(DEF_BY[d].chairN));LAY[d].chairS=JSON.parse(JSON.stringify(DEF_BY[d].chairS));});}
     const loadRug=(r,o)=>{if(!r)return;o.show=r.show!==false;o.auto=r.auto!==false;['inset','w','d','ox','oz'].forEach(k=>{if(isFinite(r[k]))o[k]=+r[k];});};loadRug(saved.rug2,RUGS[2]);loadRug(saved.rug3,RUGS[3]);
     // the model always opens on Design 2 (CEO ops), the main design
