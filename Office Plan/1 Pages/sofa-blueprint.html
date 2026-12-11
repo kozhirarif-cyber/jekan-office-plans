@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofa blueprint</title>
+<meta name="claude:search" content="A blueprint of an L-shaped sofa with a chaise, drawn as white line work on blueprint blue. It has a measured top-down plan of every seat, back cushion and arm with the gaps to the glass door, coffee table and bookshelf, a front view with the heights, and a table of part sizes in centimetres. Like an architect's or furniture maker's shop drawing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a furniture maker's shop drawing, exact and calm.
+   IDEA: a sheet of blueprint paper with a drawing title block.
+   PICTURE: the measured plan of the sofa in its corner, then the front view.
+   COLOUR and TYPE: blueprint blue in both themes, white line work, pale cyan dimensions, one amber for clearances; Archivo Narrow + IBM Plex Sans.
+   LAYOUT: title row, the plan large, front view and parts table side by side, title block last; stacks on phones. */
+:root{color-scheme:dark;--bg:#0f3866;--bg2:#0c2f57;--ink:#eef5ff;--soft:#a9c6ea;--dim:#9fdcff;--gap:#ffc65c;--grid:rgba(160,200,255,.09)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.sheet{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Archivo Narrow",sans-serif;margin:0;text-wrap:balance}
+.sub{color:var(--soft);margin:8px 0 0}
+.keys{display:flex;flex-wrap:wrap;gap:10px 28px;margin:20px 0 8px;padding:0;list-style:none}
+.keys b{display:block;font:600 26px/1.1 "Archivo Narrow",sans-serif;white-space:nowrap}
+.keys span{color:var(--soft);font-size:14px}
+figure{margin:24px 0 0;border:1.5px solid rgba(238,245,255,.55);padding:14px;background:rgba(12,47,87,.35)}
+figcaption{color:var(--soft);font-size:14px;margin-top:10px}
+figcaption b{color:var(--ink);font-weight:500}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+.plan svg{min-width:560px} .elev svg{min-width:520px}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(238,245,255,.2)}
+th{color:var(--soft);font-weight:500;font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--soft);margin:10px 0 0}
+.legend i{display:inline-block;width:22px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid rgba(238,245,255,.55);margin-top:24px}
+.tb div{padding:10px 12px;border-left:1px solid rgba(238,245,255,.3)} .tb div:first-child{border-left:0}
+.tb span{display:block;color:var(--soft);font-size:13px} .tb b{font-weight:500}
+/* drawing marks */
+.so{fill:rgba(238,245,255,.06);stroke:var(--ink);stroke-width:1.8}
+.pt{fill:rgba(238,245,255,.16);stroke:var(--ink);stroke-width:1}
+.cu{fill:rgba(238,245,255,.1);stroke:var(--ink);stroke-width:.9}
+.st{fill:rgba(160,210,255,.12);stroke:var(--ink);stroke-width:1}
+.wall{stroke:var(--ink);stroke-width:2.4} .wall.thin{stroke-width:1}
+.ctx{fill:none;stroke:var(--soft);stroke-width:1;stroke-dasharray:5 4} .ctx.dash{stroke-dasharray:2 3}
+.dm,.dm2{stroke:var(--dim);stroke-width:1} .ex{stroke-width:.6;opacity:.7}
+.gp{stroke:var(--gap);stroke-width:1.2}
+text{font-family:"Archivo Narrow",sans-serif}
+.lb{fill:var(--ink);font-size:12px} .lc{fill:var(--soft);font-size:12px}
+.dt{fill:var(--dim);font-size:13px;font-weight:600} .dt2{fill:var(--dim);font-size:14px;font-weight:700}
+.gt{fill:var(--gap);font-size:13px;font-weight:600}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.tb{grid-template-columns:repeat(2,minmax(0,1fr))}.tb div:nth-child(3){border-left:0}.tb div:nth-child(n+3){border-top:1px solid rgba(238,245,255,.3)}}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <h1>L-shaped sofa with chaise</h1>
+  <p class="sub">Design 1 · CEO ops office · Room 1. All sizes in centimetres, taken from the 3D model.</p>
+  <ul class="keys">
+    <li><b>310 × 243</b><span>footprint</span></li>
+    <li><b>86</b><span>overall height</span></li>
+    <li><b>45</b><span>seat height</span></li>
+    <li><b>5 places</b><span>2 seats, corner, extra seat, chaise</span></li>
+  </ul>
+
+  <figure class="plan">
+    <div class="scroll">
+      <svg viewBox="-112 -96 640 640" role="img" aria-label="Plan of the L-shaped sofa with chaise: 310 cm along the balcony glass and 243 cm along the windows, 90 cm deep on the long side and 95 cm wide on the chaise side, with 64 cm to the glass door, 38 cm to the coffee table and 55 cm to the bookshelf.">
+<line class="wall" x1="-2" y1="-2" x2="500" y2="-2"/>
+<line class="wall thin" x1="-2" y1="1" x2="374" y2="1"/>
+<line class="wall thin" x1="464" y1="1" x2="500" y2="1"/>
+<line class="wall" x1="-2" y1="-2" x2="-2" y2="520"/>
+<line class="wall thin" x1="-5" y1="-2" x2="-5" y2="520"/>
+<path class="ctx" d="M 375.5 -2 L 462.5 -2 A 87 87 0 0 1 375.5 85 Z"/>
+<text class="lc" x="430" y="112" text-anchor="middle">Glass door</text>
+<text class="lc" x="430" y="126" text-anchor="middle">opens inward</text>
+<text class="lc" x="250" y="-12" text-anchor="middle">Balcony glass</text>
+<text class="lc" x="-14" y="420" text-anchor="middle" transform="rotate(-90 -14 420)">Windows</text>
+<rect class="ctx" x="10" y="298" width="38" height="200" rx="0"/>
+<text class="lc" x="29" y="400" text-anchor="middle" transform="rotate(-90 29 400)">Bookshelf</text>
+<rect class="ctx" x="143.5" y="128" width="100" height="60" rx="0"/>
+<text class="lc" x="193.5" y="156" text-anchor="middle">Coffee table</text>
+<text class="lc" x="193.5" y="170" text-anchor="middle">100 × 60</text>
+<rect class="ctx dash" x="248.5" y="124" width="74" height="68" rx="0"/>
+<text class="lc" x="285.5" y="162" text-anchor="middle">Chair</text>
+<path class="so" d="M 0 0 H 310 V 90 H 95 V 243 H 0 Z"/>
+<rect class="pt" x="21" y="0" width="272" height="20" rx="0"/>
+<rect class="pt" x="0" y="0" width="22" height="178" rx="0"/>
+<rect class="pt" x="292" y="0" width="18" height="88" rx="3"/>
+<rect class="pt" x="0" y="177" width="18" height="66" rx="3"/>
+<rect class="cu" x="22.6" y="7" width="88.8" height="20" rx="4"/>
+<rect class="cu" x="112.6" y="7" width="88.8" height="20" rx="4"/>
+<rect class="cu" x="202.6" y="7" width="88.8" height="20" rx="4"/>
+<rect class="cu" x="9" y="29.6" width="20" height="73.3" rx="4"/>
+<rect class="cu" x="9" y="104.1" width="20" height="73.3" rx="4"/>
+<rect class="st" x="194.1" y="18" width="97.3" height="71" rx="5"/>
+<rect class="st" x="95.6" y="18" width="97.3" height="71" rx="5"/>
+<rect class="st" x="22" y="18" width="72.4" height="75" rx="5"/>
+<rect class="st" x="22" y="93.2" width="72.4" height="84.4" rx="5"/>
+<rect class="st" x="18.4" y="178.4" width="76" height="63.6" rx="5"/>
+<text class="lb" x="242.8" y="58" text-anchor="middle">Seat</text>
+<text class="lb" x="144.3" y="58" text-anchor="middle">Seat</text>
+<text class="lb" x="58.2" y="60" text-anchor="middle">Corner</text>
+<text class="lb" x="58.2" y="140" text-anchor="middle">Extra</text>
+<text class="lb" x="58.2" y="154" text-anchor="middle">seat</text>
+<text class="lb" x="56.4" y="215" text-anchor="middle">Chaise end</text>
+<line class="dm" x1="0" y1="-34" x2="95" y2="-34"/>
+<line class="dm ex" x1="0" y1="0" x2="0" y2="-38"/>
+<line class="dm" x1="-4" y1="-30" x2="4" y2="-38"/>
+<line class="dm ex" x1="95" y1="0" x2="95" y2="-38"/>
+<line class="dm" x1="91" y1="-30" x2="99" y2="-38"/>
+<text class="dt" x="47.5" y="-39" text-anchor="middle">95</text>
+<line class="dm" x1="95" y1="-34" x2="193.5" y2="-34"/>
+<line class="dm ex" x1="95" y1="0" x2="95" y2="-38"/>
+<line class="dm" x1="91" y1="-30" x2="99" y2="-38"/>
+<line class="dm ex" x1="193.5" y1="0" x2="193.5" y2="-38"/>
+<line class="dm" x1="189.5" y1="-30" x2="197.5" y2="-38"/>
+<text class="dt" x="144.2" y="-39" text-anchor="middle">98.5</text>
+<line class="dm" x1="193.5" y1="-34" x2="292" y2="-34"/>
+<line class="dm ex" x1="193.5" y1="0" x2="193.5" y2="-38"/>
+<line class="dm" x1="189.5" y1="-30" x2="197.5" y2="-38"/>
+<line class="dm ex" x1="292" y1="0" x2="292" y2="-38"/>
+<line class="dm" x1="288" y1="-30" x2="296" y2="-38"/>
+<text class="dt" x="242.8" y="-39" text-anchor="middle">98.5</text>
+<line class="dm" x1="292" y1="-34" x2="310" y2="-34"/>
+<line class="dm ex" x1="292" y1="0" x2="292" y2="-38"/>
+<line class="dm" x1="288" y1="-30" x2="296" y2="-38"/>
+<line class="dm ex" x1="310" y1="0" x2="310" y2="-38"/>
+<line class="dm" x1="306" y1="-30" x2="314" y2="-38"/>
+<text class="dt" x="301" y="-39" text-anchor="middle">18</text>
+<line class="dm2" x1="0" y1="-64" x2="310" y2="-64"/>
+<line class="dm2 ex" x1="0" y1="-34" x2="0" y2="-68"/>
+<line class="dm2" x1="-4" y1="-60" x2="4" y2="-68"/>
+<line class="dm2 ex" x1="310" y1="-34" x2="310" y2="-68"/>
+<line class="dm2" x1="306" y1="-60" x2="314" y2="-68"/>
+<text class="dt2" x="155" y="-69" text-anchor="middle">310 overall</text>
+<line class="dm" x1="-36" y1="0" x2="-36" y2="93"/>
+<line class="dm ex" x1="0" y1="0" x2="-40" y2="0"/>
+<line class="dm" x1="-40" y1="4" x2="-32" y2="-4"/>
+<line class="dm ex" x1="0" y1="93" x2="-40" y2="93"/>
+<line class="dm" x1="-40" y1="97" x2="-32" y2="89"/>
+<text class="dt" x="-41" y="46.5" text-anchor="middle" transform="rotate(-90 -41 46.5)">93</text>
+<line class="dm" x1="-36" y1="93" x2="-36" y2="178"/>
+<line class="dm ex" x1="0" y1="93" x2="-40" y2="93"/>
+<line class="dm" x1="-40" y1="97" x2="-32" y2="89"/>
+<line class="dm ex" x1="0" y1="178" x2="-40" y2="178"/>
+<line class="dm" x1="-40" y1="182" x2="-32" y2="174"/>
+<text class="dt" x="-41" y="135.5" text-anchor="middle" transform="rotate(-90 -41 135.5)">85</text>
+<line class="dm" x1="-36" y1="178" x2="-36" y2="243"/>
+<line class="dm ex" x1="0" y1="178" x2="-40" y2="178"/>
+<line class="dm" x1="-40" y1="182" x2="-32" y2="174"/>
+<line class="dm ex" x1="0" y1="243" x2="-40" y2="243"/>
+<line class="dm" x1="-40" y1="247" x2="-32" y2="239"/>
+<text class="dt" x="-41" y="210.5" text-anchor="middle" transform="rotate(-90 -41 210.5)">65</text>
+<line class="dm2" x1="-68" y1="0" x2="-68" y2="243"/>
+<line class="dm2 ex" x1="-36" y1="0" x2="-72" y2="0"/>
+<line class="dm2" x1="-72" y1="4" x2="-64" y2="-4"/>
+<line class="dm2 ex" x1="-36" y1="243" x2="-72" y2="243"/>
+<line class="dm2" x1="-72" y1="247" x2="-64" y2="239"/>
+<text class="dt2" x="-73" y="121.5" text-anchor="middle" transform="rotate(-90 -73 121.5)">243 overall</text>
+<line class="dm" x1="340" y1="0" x2="340" y2="90"/>
+<line class="dm ex" x1="310" y1="0" x2="344" y2="0"/>
+<line class="dm" x1="336" y1="4" x2="344" y2="-4"/>
+<line class="dm ex" x1="310" y1="90" x2="344" y2="90"/>
+<line class="dm" x1="336" y1="94" x2="344" y2="86"/>
+<text class="dt" x="335" y="45" text-anchor="middle" transform="rotate(-90 335 45)">90 deep</text>
+<line class="dm" x1="0" y1="268" x2="95" y2="268"/>
+<line class="dm ex" x1="0" y1="243" x2="0" y2="272"/>
+<line class="dm" x1="-4" y1="272" x2="4" y2="264"/>
+<line class="dm ex" x1="95" y1="243" x2="95" y2="272"/>
+<line class="dm" x1="91" y1="272" x2="99" y2="264"/>
+<text class="dt" x="47.5" y="263" text-anchor="middle">95 wide</text>
+<line class="gp ex" x1="310" y1="90" x2="310" y2="114"/>
+<line class="gp ex" x1="375.5" y1="85" x2="375.5" y2="114"/>
+<line class="gp" x1="310" y1="110" x2="375.5" y2="110"/>
+<line class="gp" x1="306" y1="114" x2="314" y2="106"/>
+<line class="gp" x1="371.5" y1="114" x2="379.5" y2="106"/>
+<text class="gt" x="342.8" y="105" text-anchor="middle">64 to door</text>
+<line class="gp ex" x1="95" y1="243" x2="118" y2="243"/>
+<line class="gp ex" x1="48" y1="298" x2="118" y2="298"/>
+<line class="gp" x1="114" y1="243" x2="114" y2="298"/>
+<line class="gp" x1="110" y1="247" x2="118" y2="239"/>
+<line class="gp" x1="110" y1="302" x2="118" y2="294"/>
+<text class="gt" x="109" y="270.5" text-anchor="middle" transform="rotate(-90 109 270.5)">55</text>
+<text class="gt" x="122" y="275" text-anchor="start">to shelf</text>
+<line class="gp" x1="205" y1="90" x2="205" y2="128"/>
+<line class="gp" x1="201" y1="94" x2="209" y2="86"/>
+<line class="gp" x1="201" y1="132" x2="209" y2="124"/>
+<text class="gt" x="200" y="109" text-anchor="middle" transform="rotate(-90 200 109)">38</text>
+      </svg>
+    </div>
+    <div class="legend"><span><i style="border-color:var(--dim)"></i>Sofa size</span><span><i style="border-color:var(--gap)"></i>Clearance</span><span><i style="border-color:var(--soft);border-top-style:dashed"></i>Room and other furniture</span></div>
+    <figcaption><b>Plan, seen from above.</b> The long side runs along the balcony glass; the chaise side runs along the windows toward the bookshelf. The sofa stands 2 cm off both walls.</figcaption>
+  </figure>
+
+  <div class="row">
+    <figure class="elev">
+      <div class="scroll">
+        <svg viewBox="-80 -6 500 146" role="img" aria-label="Front view of the sofa: 310 cm long, feet 5 cm, seat 45 cm, low arm by the chaise 50 cm, arm 64 cm, top of the back cushions 86 cm.">
+<line class="wall" x1="-30" y1="100" x2="350" y2="100"/>
+<rect class="pt" x="3" y="95" width="5" height="5" rx="0"/>
+<rect class="pt" x="89" y="95" width="5" height="5" rx="0"/>
+<rect class="pt" x="292" y="95" width="5" height="5" rx="0"/>
+<rect class="pt" x="304" y="95" width="5" height="5" rx="0"/>
+<rect class="so" x="0" y="69" width="310" height="26" rx="0"/>
+<rect class="cu" x="22" y="14" width="270" height="56" rx="6"/>
+<rect class="st" x="18" y="55" width="77" height="15" rx="4"/>
+<rect class="st" x="95.6" y="55" width="97.3" height="15" rx="4"/>
+<rect class="st" x="194.1" y="55" width="97.3" height="15" rx="4"/>
+<rect class="pt" x="292" y="36" width="18" height="59" rx="4"/>
+<rect class="pt" x="0" y="50" width="18" height="45" rx="4"/>
+<text class="lb" x="56" y="40" text-anchor="middle">Chaise</text>
+<text class="lb" x="144" y="40" text-anchor="middle">Seat</text>
+<text class="lb" x="243" y="40" text-anchor="middle">Seat</text>
+<line class="dm" x1="330" y1="100" x2="330" y2="55"/>
+<line class="dm ex" x1="292" y1="100" x2="334" y2="100"/>
+<line class="dm" x1="326" y1="104" x2="334" y2="96"/>
+<line class="dm ex" x1="292" y1="55" x2="334" y2="55"/>
+<line class="dm" x1="326" y1="59" x2="334" y2="51"/>
+<text class="dt" x="325" y="77.5" text-anchor="middle" transform="rotate(-90 325 77.5)">45 seat</text>
+<line class="dm" x1="360" y1="100" x2="360" y2="36"/>
+<line class="dm ex" x1="310" y1="100" x2="364" y2="100"/>
+<line class="dm" x1="356" y1="104" x2="364" y2="96"/>
+<line class="dm ex" x1="310" y1="36" x2="364" y2="36"/>
+<line class="dm" x1="356" y1="40" x2="364" y2="32"/>
+<text class="dt" x="355" y="68" text-anchor="middle" transform="rotate(-90 355 68)">64 arm</text>
+<line class="dm" x1="392" y1="100" x2="392" y2="14"/>
+<line class="dm ex" x1="292" y1="100" x2="396" y2="100"/>
+<line class="dm" x1="388" y1="104" x2="396" y2="96"/>
+<line class="dm ex" x1="292" y1="14" x2="396" y2="14"/>
+<line class="dm" x1="388" y1="18" x2="396" y2="10"/>
+<text class="dt" x="387" y="57" text-anchor="middle" transform="rotate(-90 387 57)">86 top</text>
+<line class="dm" x1="-22" y1="100" x2="-22" y2="50"/>
+<line class="dm ex" x1="0" y1="100" x2="-26" y2="100"/>
+<line class="dm" x1="-26" y1="104" x2="-18" y2="96"/>
+<line class="dm ex" x1="0" y1="50" x2="-26" y2="50"/>
+<line class="dm" x1="-26" y1="54" x2="-18" y2="46"/>
+<text class="dt" x="-27" y="75" text-anchor="middle" transform="rotate(-90 -27 75)">50</text>
+<line class="dm" x1="-48" y1="100" x2="-48" y2="95"/>
+<line class="dm ex" x1="3" y1="100" x2="-52" y2="100"/>
+<line class="dm" x1="-52" y1="104" x2="-44" y2="96"/>
+<line class="dm ex" x1="3" y1="95" x2="-52" y2="95"/>
+<line class="dm" x1="-52" y1="99" x2="-44" y2="91"/>
+<text class="dt" x="-53" y="97.5" text-anchor="middle" transform="rotate(-90 -53 97.5)">5</text>
+<line class="dm2" x1="0" y1="124" x2="310" y2="124"/>
+<line class="dm2 ex" x1="0" y1="100" x2="0" y2="128"/>
+<line class="dm2" x1="-4" y1="128" x2="4" y2="120"/>
+<line class="dm2 ex" x1="310" y1="100" x2="310" y2="128"/>
+<line class="dm2" x1="306" y1="128" x2="314" y2="120"/>
+<text class="dt2" x="155" y="119" text-anchor="middle">310</text>
+        </svg>
+      </div>
+      <figcaption><b>Front view, from inside the room.</b> The chaise end is on the left, the arm on the right.</figcaption>
+    </figure>
+    <figure>
+      <table>
+        <thead><tr><th>Part</th><th class="n">Size</th></tr></thead>
+        <tbody>
+          <tr><td>Long side, along the balcony glass</td><td class="n">310 × 90</td></tr>
+          <tr><td>Chaise side, along the windows</td><td class="n">243 × 95</td></tr>
+          <tr><td>Long-side seats (2)</td><td class="n">98.5 wide each</td></tr>
+          <tr><td>Corner seat</td><td class="n">95 × 93</td></tr>
+          <tr><td>Extra seat</td><td class="n">95 × 85</td></tr>
+          <tr><td>Chaise end</td><td class="n">95 × 65</td></tr>
+          <tr><td>Seat cushion depth, back to front</td><td class="n">71</td></tr>
+          <tr><td>Back cushions</td><td class="n">20 thick · 3 + 2</td></tr>
+          <tr><td>Arm, end of the long side</td><td class="n">18 × 88 · 64 high</td></tr>
+          <tr><td>Low arm by the chaise end</td><td class="n">18 × 66 · 50 high</td></tr>
+          <tr><td>Base</td><td class="n">31 high on 5 cm feet</td></tr>
+        </tbody>
+      </table>
+      <figcaption><b>Part sizes.</b> Width × depth, in centimetres.</figcaption>
+    </figure>
+  </div>
+
+  <div class="tb">
+    <div><span>Drawing</span><b>Sofa S-1, L-shaped with chaise</b></div>
+    <div><span>Room</span><b>Room 1, 500 × 500</b></div>
+    <div><span>Units</span><b>Centimetres, drawn to scale</b></div>
+    <div><span>Source</span><b>Office Apartment 3D model</b></div>
+  </div>
+</main>
+</body>
+</html>

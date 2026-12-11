@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Floor Plan</title>
+<style>
+  :root { --ink:#1f2933; --muted:#6b7785; --line:#cfd6de; --bg:#f6f7f9; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:1250px; margin:0 auto; padding:24px 16px 40px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:16px; }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 16px; }
+  .stat b { display:block; font-size:19px; }
+  .stat span { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .bar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+  button { font:inherit; font-size:13px; padding:7px 12px; border:1px solid var(--line); background:#fff; border-radius:8px; cursor:pointer; }
+  button:hover { background:#eef2f7; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--muted); }
+  .legend i { display:inline-block; vertical-align:middle; margin-right:6px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  svg { width:100%; height:auto; display:block; }
+  table { width:100%; border-collapse:collapse; margin-top:18px; font-size:14px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tfoot td { font-weight:700; }
+  .note { color:var(--muted); font-size:13px; margin-top:10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Office Floor Plan</h1>
+  <div class="sub">North = top · measurements in centimetres · walls (20 cm) included in the stated room sizes</div>
+
+  <div class="stats">
+    <div class="stat"><span>Total length (entrance → balcony)</span><b>1220 cm</b></div>
+    <div class="stat"><span>Total width (N–S)</span><b>520 cm</b></div>
+    <div class="stat"><span>Total area incl. balcony</span><b>63.44 m²</b></div>
+    <div class="stat"><span>Building only (no balcony)</span><b>58.24 m²</b></div>
+  </div>
+
+  <div class="bar">
+    <div class="legend">
+      <span><i style="width:26px;height:10px;background:#e53935"></i>Open glass wall with curtains</span>
+      <span><i style="width:26px;height:10px;background:#111"></i>20 cm wall</span>
+      <span><i style="width:14px;height:22px;background:#f59e0b;border:2px solid #111;box-sizing:border-box"></i>Door</span>
+    </div>
+    <button id="flip" type="button"></button>
+  </div>
+
+  <div class="card"><svg id="plan" role="img" aria-label="Office floor plan"></svg></div>
+
+  <table>
+    <thead><tr><th>Space</th><th>Size (cm)</th><th class="num">Area (m²)</th></tr></thead>
+    <tbody id="rows"></tbody>
+    <tfoot id="foot"></tfoot>
+  </table>
+  <div class="note">All walls are 20 cm and the sizes you gave include their walls: Room 1 is 500 inside (+20 = 520), Room 2 is 330 inside (+20 = 350), the corridor is 150 wide. Balcony assumed 100 cm wide. Restroom width is still to be confirmed. Edit the ROOMS and WALLS lists at the top of the script to change anything.</div>
+</main>
+
+<script>
+// ===== Data (cm). x = from the ENTRANCE end, y = from the NORTH wall =====
+const TOTAL_W = 1220, TOTAL_H = 520;
+// All walls are 20 cm. Stated room sizes include their walls (like Room 1: 500 inside + 20 wall = 520).
+const ROOMS = [   // clear interiors
+  { name: "Restroom", rects: [[0,0,230,200]], color: "#e9e1f7", label: [115,100] },
+  { name: "Room 2",   rects: [[250,20,330,330]], color: "#dff3e4", label: [415,185] },   // 330 + 20 wall = 350
+  { name: "Room 1",   rects: [[600,20,500,500]], color: "#dbe8ff", label: [850,270] },   // 500 + 20 wall = 520
+  { name: "Corridor", rects: [[0,370,580,150],[0,220,230,150]], color: "#f6f1df", label: [290,450] },
+  { name: "Balcony",  rects: [[1120,0,100,520]], color: "#e3f2f7", label: [1170,260], vertical: true },
+];
+const WALLS = [   // [x, y, w, h], black 20 cm walls
+  [230,0,20,370],     // restroom | room 2
+  [230,350,350,20],   // room 2 | corridor
+  [580,0,20,520],     // corridor + room 2 | room 1
+  [0,200,250,20],     // restroom | corridor
+];
+const GLASS = [     // open glass wall with curtains (red, 20 cm)
+  [250,0,870,20],     // north wall
+  [1100,0,20,520],    // room 1 | balcony
+];
+const DOORS = [   // [x, y, w, h]
+  { name: "Entrance", r: [-10,390,20,110] },
+  { name: "Restroom", r: [10,200,110,20] },
+  { name: "Room 2",   r: [440,350,120,20] },
+  { name: "Room 1",   r: [580,390,20,110] },
+  { name: "Balcony",  r: [1100,390,20,110] },
+];
+// Orientation: false = as in your sketch (entrance on left, WEST on the right)
+let flipped = false;
+
+// ===== Render =====
+const NS = "http://www.w3.org/2000/svg";
+const M = { l:120, r:120, t:100, b:150 };
+const VW = TOTAL_W + M.l + M.r, VH = TOTAL_H + M.t + M.b;
+const svg = document.getElementById("plan");
+svg.setAttribute("viewBox", `0 0 ${VW} ${VH}`);
+const ox = M.l, oy = M.t;
+const px = x => ox + (flipped ? TOTAL_W - x : x);                // point
+const rx = (x, w) => ox + (flipped ? TOTAL_W - x - w : x);       // rect left edge
+
+function el(tag, a, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in a) e.setAttribute(k, a[k]);
+  if (text !== undefined) e.textContent = text;
+  svg.appendChild(e); return e;
+}
+const T = (x, y, s, o = {}) => el("text", Object.assign({ x, y, "text-anchor": "middle", "font-size": 20, fill: "#1f2933" }, o), s);
+const area = r => r.rects.reduce((s, q) => s + q[2] * q[3], 0) / 10000;
+
+function render() {
+  svg.innerHTML = "";
+  // grid
+  for (let x = 0; x <= TOTAL_W; x += 100) el("line", { x1: px(x), y1: oy, x2: px(x), y2: oy+TOTAL_H, stroke: "#eef1f5" });
+  for (let y = 0; y <= TOTAL_H; y += 100) el("line", { x1: ox, y1: oy+y, x2: ox+TOTAL_W, y2: oy+y, stroke: "#eef1f5" });
+
+  // rooms (clear interiors), then walls on top
+  ROOMS.forEach(r => r.rects.forEach(q => el("rect", { x: rx(q[0], q[2]), y: oy+q[1], width: q[2], height: q[3], fill: r.color })));
+  WALLS.forEach(w => el("rect", { x: rx(w[0], w[2]), y: oy+w[1], width: w[2], height: w[3], fill: "#111" }));
+  GLASS.forEach(g => el("rect", { x: rx(g[0], g[2]), y: oy+g[1], width: g[2], height: g[3], fill: "#e53935" }));
+  el("rect", { x: ox, y: oy, width: TOTAL_W, height: TOTAL_H, fill: "none", stroke: "#111", "stroke-width": 3 });
+  ROOMS.forEach(r => {
+    const lx = px(r.label[0]), ly = oy + r.label[1];
+    const dims = r.rects.length === 1 ? `${r.rects[0][2]} × ${r.rects[0][3]} cm` : `${r.rects[0][2]} × ${r.rects[0][3]} cm`;
+    if (r.vertical) {
+      T(lx-8, ly, r.name, { "font-size": 24, "font-weight": 600, transform: `rotate(-90 ${lx-8} ${ly})` });
+      T(lx+22, ly, `${dims} · ${area(r).toFixed(2)} m²`, { "font-size": 15, fill: "#4a5565", transform: `rotate(-90 ${lx+22} ${ly})` });
+    } else {
+      T(lx, ly-4, r.name, { "font-size": 26, "font-weight": 600 });
+      T(lx, ly+22, dims, { "font-size": 17, fill: "#4a5565" });
+      T(lx, ly+44, `${area(r).toFixed(2)} m²`, { "font-size": 17, fill: "#4a5565" });
+    }
+  });
+
+  // doors
+  DOORS.forEach(d => el("rect", { x: rx(d.r[0], d.r[2]), y: oy+d.r[1], width: d.r[2], height: d.r[3], fill: "#f59e0b", stroke: "#111", "stroke-width": 2 }));
+  T(px(0) + (flipped ? 70 : -70), oy+443+7, "Entrance", { "font-size": 22, "font-weight": 600 });
+
+  // dimension lines
+  const blue = "#2f6fed";
+  function hdim(y, a, b, label) {
+    const x1 = px(a), x2 = px(b);
+    el("line", { x1, y1: y, x2, y2: y, stroke: blue, "stroke-width": 2 });
+    [x1, x2].forEach(x => el("line", { x1: x, y1: y-9, x2: x, y2: y+9, stroke: blue, "stroke-width": 2 }));
+    const mx = (x1+x2)/2;
+    el("rect", { x: mx-62, y: y-13, width: 124, height: 26, fill: "#fff" });
+    T(mx, y+6, label, { "font-size": 17, "font-weight": 600, fill: blue });
+  }
+  hdim(oy+TOTAL_H+36, 0, 600, "600 cm");
+  hdim(oy+TOTAL_H+36, 600, 1120, "520 cm");
+  hdim(oy+TOTAL_H+36, 1120, 1220, "100");
+  hdim(oy+TOTAL_H+80, 0, 1220, "1220 cm total");
+  // vertical 520 on the entrance side
+  const vx = (flipped ? ox+TOTAL_W+40 : ox-40);
+  el("line", { x1: vx, y1: oy, x2: vx, y2: oy+TOTAL_H, stroke: blue, "stroke-width": 2 });
+  [oy, oy+TOTAL_H].forEach(y => el("line", { x1: vx-9, y1: y, x2: vx+9, y2: y, stroke: blue, "stroke-width": 2 }));
+  el("rect", { x: vx-13, y: oy+TOTAL_H/2-45, width: 26, height: 90, fill: "#fff" });
+  T(vx, oy+TOTAL_H/2+6, "520 cm", { "font-size": 17, "font-weight": 600, fill: blue, transform: `rotate(-90 ${vx} ${oy+TOTAL_H/2})` });
+
+  // compass
+  T(ox+TOTAL_W/2, oy-30, "NORTH", { "font-size": 24, "font-weight": 700 });
+  T(ox+TOTAL_W/2, oy+TOTAL_H+128, "SOUTH", { "font-size": 17, fill: "#6b7785" });
+  const westX = flipped ? ox-78 : ox+TOTAL_W+78;
+  const eastX = flipped ? ox+TOTAL_W+78 : ox-78;
+  // WEST is the balcony side; EAST is the entrance side
+  const balconySide = flipped ? ox-78 : ox+TOTAL_W+78;
+  const entranceSide = flipped ? ox+TOTAL_W+78 : ox-78;
+  T(balconySide, oy+TOTAL_H/2+8, "WEST", { "font-size": 24, "font-weight": 700, transform: `rotate(${flipped ? -90 : 90} ${balconySide} ${oy+TOTAL_H/2})` });
+  T(entranceSide, oy+TOTAL_H/2+6, "EAST", { "font-size": 17, fill: "#6b7785", transform: `rotate(${flipped ? 90 : -90} ${entranceSide} ${oy+TOTAL_H/2})` });
+}
+
+function renderTable() {
+  const rows = document.getElementById("rows");
+  let sum = 0;
+  rows.innerHTML = ROOMS.map(r => {
+    const a = area(r); sum += a;
+    const sz = r.rects.length === 1 ? `${r.rects[0][2]} × ${r.rects[0][3]}` : `${r.rects[0][2]} × ${r.rects[0][3]} + ${r.rects[1][2]} × ${r.rects[1][3]} (L-shape)`;
+    return `<tr><td>${r.name}</td><td>${sz}</td><td class="num">${a.toFixed(2)}</td></tr>`;
+  }).join("") + `<tr><td>Walls (all 20 cm)</td><td>between rooms and north / balcony side</td><td class="num">${(TOTAL_W*TOTAL_H/10000 - sum).toFixed(2)}</td></tr>`;
+  document.getElementById("foot").innerHTML = `<tr><td>Total (incl. balcony)</td><td>${TOTAL_W} × ${TOTAL_H}</td><td class="num">${(TOTAL_W*TOTAL_H/10000).toFixed(2)}</td></tr>`;
+}
+
+const btn = document.getElementById("flip");
+function setBtn() { btn.textContent = flipped ? "West on left (north-up map)" : "West on right (as in your sketch)"; }
+btn.addEventListener("click", () => { flipped = !flipped; setBtn(); render(); });
+setBtn(); render(); renderTable();
+</script>
+</body>
+</html>

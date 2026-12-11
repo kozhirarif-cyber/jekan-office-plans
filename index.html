@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <meta name="description" content="Explore the Jekan office plan: interactive 3D model, floor plan, sofa blueprint, design notes, and project files.">
+  <title>Jekan Office Plan</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2eb;
+      --card: #fffefa;
+      --ink: #17241f;
+      --muted: #63716a;
+      --line: #deded4;
+      --green: #245c49;
+      --green-dark: #193e33;
+      --gold: #c18b43;
+      --shadow: 0 18px 55px rgba(27, 44, 36, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 87% 2%, rgba(196, 177, 130, .16), transparent 28rem),
+        var(--paper);
+      color: var(--ink);
+      font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      min-height: 76px;
+      border-bottom: 1px solid rgba(23, 36, 31, .12);
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid rgba(36, 92, 73, .35);
+      border-radius: 9px;
+      color: var(--green);
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+    .topnote { color: var(--muted); font-size: 13px; }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 360px);
+      align-items: center;
+      gap: clamp(30px, 7vw, 88px);
+      padding-block: clamp(58px, 9vw, 112px) 68px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 25px; height: 1px; background: var(--gold); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 700px;
+      margin-bottom: 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(45px, 7.3vw, 82px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .99;
+      text-wrap: balance;
+    }
+    h1 em { color: var(--green); font-weight: 400; }
+    .intro { max-width: 560px; margin-bottom: 26px; color: var(--muted); font-size: 17px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 17px;
+      border: 1px solid var(--green);
+      border-radius: 5px;
+      background: var(--green);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .16s ease, transform .16s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .button.secondary { background: transparent; color: var(--green-dark); }
+    .button.secondary:hover { background: rgba(36, 92, 73, .08); }
+    .button svg { width: 16px; height: 16px; }
+    .plan-art {
+      position: relative;
+      display: grid;
+      min-height: 280px;
+      place-items: center;
+      border: 1px solid rgba(36, 92, 73, .17);
+      border-radius: 48% 48% 8px 8px;
+      background: linear-gradient(155deg, rgba(255,255,255,.76), rgba(226,228,212,.66));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .plan-art::before, .plan-art::after {
+      position: absolute;
+      border: 1px solid rgba(36, 92, 73, .13);
+      border-radius: 50%;
+      content: "";
+    }
+    .plan-art::before { width: 250px; height: 250px; }
+    .plan-art::after { width: 310px; height: 310px; }
+    .plan-art svg { position: relative; z-index: 1; width: min(78%, 280px); height: auto; }
+    .stamp {
+      position: absolute;
+      right: 15px;
+      bottom: 14px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-bottom: 74px;
+      border-block: 1px solid var(--line);
+    }
+    .fact { padding: 19px 24px 19px 0; }
+    .fact + .fact { padding-left: 24px; border-left: 1px solid var(--line); }
+    .fact strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: -.03em;
+    }
+    .fact span { color: var(--muted); font-size: 12px; }
+    section { scroll-margin-top: 24px; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 21px;
+    }
+    .section-head h2 {
+      margin-bottom: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(29px, 4vw, 39px);
+      font-weight: 400;
+      letter-spacing: -.04em;
+    }
+    .section-head p { max-width: 440px; margin-bottom: 2px; color: var(--muted); font-size: 14px; }
+    .showcase {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 15px;
+    }
+    .project-card {
+      display: flex;
+      min-height: 264px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      box-shadow: 0 8px 30px rgba(27, 44, 36, .035);
+      text-decoration: none;
+      transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(36, 92, 73, .54);
+      box-shadow: var(--shadow);
+    }
+    .project-card.primary { background: var(--green-dark); color: white; }
+    .project-card.primary:hover { border-color: var(--green-dark); }
+    .card-top { display: flex; width: 100%; justify-content: space-between; align-items: center; }
+    .icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(36, 92, 73, .2);
+      border-radius: 50%;
+      color: var(--green);
+    }
+    .primary .icon { border-color: rgba(255,255,255,.25); color: #e4c995; }
+    .icon svg { width: 21px; height: 21px; }
+    .index { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; letter-spacing: .1em; }
+    .primary .index, .primary .card-copy { color: rgba(255,255,255,.7); }
+    .card-title {
+      margin: auto 0 7px;
+      padding-top: 40px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: -.025em;
+    }
+    .card-copy { max-width: 290px; margin-bottom: 18px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .primary .card-link { color: #e4c995; }
+    .library { padding-block: 78px 72px; }
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .resource {
+      display: flex;
+      min-height: 83px;
+      align-items: center;
+      gap: 13px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: rgba(255, 254, 250, .72);
+      text-decoration: none;
+      transition: border-color .16s ease, background .16s ease;
+    }
+    .resource:hover { border-color: rgba(36, 92, 73, .5); background: var(--card); }
+    .resource-icon {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      flex: 0 0 35px;
+      place-items: center;
+      border-radius: 5px;
+      background: #e9eee7;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .03em;
+    }
+    .resource-text { min-width: 0; }
+    .resource strong { display: block; font-size: 13px; line-height: 1.35; }
+    .resource small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .resource-arrow { margin-left: auto; color: #8a968e; font-size: 17px; }
+    .note {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      margin-bottom: 54px;
+      padding: 21px 23px;
+      border-left: 3px solid var(--gold);
+      background: rgba(232, 228, 215, .72);
+    }
+    .note h3 { margin-bottom: 5px; font-size: 14px; }
+    .note p { margin-bottom: 0; color: var(--muted); font-size: 12px; }
+    .note a { color: var(--green-dark); font-weight: 700; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 21px 27px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+    footer a { color: var(--green); }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 62px; }
+      .plan-art { min-height: 220px; max-width: 440px; margin-inline: auto; width: 100%; }
+      .facts { margin-bottom: 56px; }
+      .showcase { grid-template-columns: 1fr 1fr; }
+      .project-card.primary { grid-column: 1 / -1; min-height: 220px; }
+      .library { padding-top: 60px; }
+      .library-grid { grid-template-columns: 1fr 1fr; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 500px) {
+      .wrap { width: min(100% - 30px, 1120px); }
+      .topnote { max-width: 130px; text-align: right; }
+      .hero { gap: 28px; }
+      h1 { font-size: 48px; }
+      .intro { font-size: 15px; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .fact { padding-block: 15px; }
+      .fact + .fact { padding-left: 14px; }
+      .fact:last-child { grid-column: 1 / -1; padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
+      .showcase, .library-grid { grid-template-columns: 1fr; }
+      .project-card.primary { grid-column: auto; }
+      .project-card { min-height: 225px; }
+      .note { grid-template-columns: 1fr; gap: 17px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="wordmark" href="#top" aria-label="Jekan Office Plan home"><span class="mark" aria-hidden="true">J</span> Jekan Office Plan</a>
+    <span class="topnote">A locally browsable project library</span>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Space · layout · detail</p>
+        <h1 id="page-title">A better view of your <em>office.</em></h1>
+        <p class="intro">Explore the apartment from the full 3D model down to the measured floor plan and the sofa blueprint. The drawings and project notes are gathered here in one place.</p>
+        <div class="actions">
+          <a class="button" href="Office%20Plan/1%20Pages/3d-model.html">
+            Explore the 3D model
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="button secondary" href="#drawings">Browse all drawings</a>
+        </div>
+      </div>
+      <div class="plan-art" aria-label="Abstract architectural floor plan illustration" role="img">
+        <svg viewBox="0 0 280 235" fill="none" aria-hidden="true">
+          <path d="M33 31h156v25h50v148H33V31Z" fill="#f8f6ef" stroke="#285b49" stroke-width="3"/>
+          <path d="M33 116h57V56h99M189 56v64h50M90 116v88M90 116h70v88" stroke="#285b49" stroke-width="2"/>
+          <path d="M32 98h58m-58 6h58m99-48h55m-55 6h55m-7 58v84m6-84v84" stroke="#a9bda9" stroke-width="1.4"/>
+          <path d="M43 40h48v43H43zM99 68h34v37H99zM145 69h36v36h-36zM101 127h47v27h-47zM101 165h47v27h-47zM170 127h29v32h-29z" fill="#e1e3d6" stroke="#9ba898" stroke-width="1.2"/>
+          <path d="M111 77v18m18-18v18m26-17v17m19-17v17M112 136h25m-25 8h25m-25 28h25m31-78h14" stroke="#c18b43" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="215" cy="183" r="5" fill="#c18b43"/>
+          <path d="M219 179l17-17" stroke="#c18b43" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="stamp">1220 × 520 cm · plan study</span>
+      </div>
+    </section>
+
+    <div class="facts" aria-label="Project dimensions">
+      <div class="fact"><strong>63.44 m²</strong><span>Total area, balcony included</span></div>
+      <div class="fact"><strong>12.2 × 5.2 m</strong><span>Overall apartment dimensions</span></div>
+      <div class="fact"><strong>3 layouts</strong><span>Furniture arrangements in the model</span></div>
+    </div>
+
+    <section id="drawings" aria-labelledby="drawings-title">
+      <div class="section-head">
+        <h2 id="drawings-title">Explore the plan</h2>
+        <p>Each drawing opens as a standalone page. The 3D view uses WebGL and needs an internet connection to load its libraries.</p>
+      </div>
+      <div class="showcase">
+        <a class="project-card primary" href="Office%20Plan/1%20Pages/3d-model.html">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v8.5" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <span class="index">01 / INTERACTIVE</span>
+          </div>
+          <h3 class="card-title">Walk through in 3D</h3>
+          <p class="card-copy">Orbit the apartment, try three furniture layouts, adjust finishes and follow the daylight.</p>
+          <span class="card-link">Open the 3D model <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="project-card" href="Office%20Plan/1%20Pages/floor-plan.html">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4zM4 11h7V4m0 7v9m0-9h9" stroke="currentColor" stroke-width="1.5"/><path d="M7 7h1m9 10h1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span class="index">02 / DRAWING</span>
+          </div>
+          <h3 class="card-title">Floor plan</h3>
+          <p class="card-copy">Room-by-room layout with dimensions, doors, walls and glazing.</p>
+          <span class="card-link">View the floor plan <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="project-card" href="Office%20Plan/1%20Pages/sofa-blueprint.html">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M4 12h16v6H4zM6 18v2m12-2v2M4 12V9m16 3V9M8 11V9m8 2V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="index">03 / DETAIL</span>
+          </div>
+          <h3 class="card-title">Sofa blueprint</h3>
+          <p class="card-copy">Measured top and front views of the L-shaped sofa, chaise and clearances.</p>
+          <span class="card-link">View the blueprint <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="library" aria-labelledby="library-title">
+      <div class="section-head">
+        <h2 id="library-title">Project library</h2>
+        <p>Reference notes, source files and original hosted versions. These files remain together in the supplied project folder.</p>
+      </div>
+      <div class="library-grid">
+        <a class="resource" href="Office%20Plan/2%20Documents/DESIGN.md"><span class="resource-icon">MD</span><span class="resource-text"><strong>Design details</strong><small>Rooms, layouts, furniture and finishes</small></span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="Office%20Plan/2%20Documents/floor-plan.md"><span class="resource-icon">MD</span><span class="resource-text"><strong>Floor plan notes</strong><small>Measurements and layout decisions</small></span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="Office%20Plan/2%20Documents/HOW-IT-WAS-MADE.md"><span class="resource-icon">MD</span><span class="resource-text"><strong>How it was made</strong><small>3D model structure and implementation</small></span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="Office%20Plan/2%20Documents/SESSION-NOTES.md"><span class="resource-icon">MD</span><span class="resource-text"><strong>Session notes</strong><small>Project history and handoff context</small></span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="Office%20Plan/2%20Documents/LIVE-LINKS.md"><span class="resource-icon">MD</span><span class="resource-text"><strong>Live links</strong><small>Original hosted artifact URLs</small></span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="Office%20Plan/2%20Documents/README.md"><span class="resource-icon">MD</span><span class="resource-text"><strong>Original project README</strong><small>Viewing and editing notes from the source</small></span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="Office%20Plan/3%20GitHub%20repository%20files/index.html"><span class="resource-icon">HTML</span><span class="resource-text"><strong>Repository landing page</strong><small>Supplied GitHub Pages index</small></span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="Office%20Plan/3%20GitHub%20repository%20files/README.md"><span class="resource-icon">MD</span><span class="resource-text"><strong>Repository README</strong><small>Supplied repository documentation</small></span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="Office%20Plan/3%20GitHub%20repository%20files/.nojekyll" download><span class="resource-icon">CFG</span><span class="resource-text"><strong>Pages config marker</strong><small>Empty .nojekyll file for GitHub Pages</small></span><span class="resource-arrow" aria-hidden="true">↓</span></a>
+        <a class="resource" href="Office%20Plan/1%20Pages/index.html"><span class="resource-icon">HTML</span><span class="resource-text"><strong>Original pages index</strong><small>Start page included in the source folder</small></span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="Office%20Plan.zip" download><span class="resource-icon">ZIP</span><span class="resource-text"><strong>Original ZIP archive</strong><small>Supplied archive, preserved byte-for-byte</small></span><span class="resource-arrow" aria-hidden="true">↓</span></a>
+        <a class="resource" href="README.md"><span class="resource-icon">TXT</span><span class="resource-text"><strong>Folder README</strong><small>Quick start for this local project</small></span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <aside class="note" aria-label="Viewing notes">
+      <div>
+        <h3>For the best local experience</h3>
+        <p>Open this <code>index.html</code> directly in a modern browser. Floor plan and sofa blueprint work offline; the 3D model needs internet access for its Three.js and Google Fonts resources.</p>
+      </div>
+      <div>
+        <h3>Original hosted artifacts</h3>
+        <p>The source notes also include owner-restricted hosted versions:
+          <a href="https://claude.ai/artifact/RikmKY5T9tn9a6WnYUvh89" target="_blank" rel="noopener noreferrer">3D model</a>,
+          <a href="https://claude.ai/artifact/F41At3jkpa9ow7bgESErc9" target="_blank" rel="noopener noreferrer">floor plan</a>, and
+          <a href="https://claude.ai/artifact/7JWnKgaz1aCWnTEXVZLNCp" target="_blank" rel="noopener noreferrer">sofa blueprint</a>.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="wrap">
+    <span>Jekan Office Plan · Local project index</span>
+    <span>Original files preserved · <a href="Office%20Plan.zip" download>Download the archive</a></span>
+  </footer>
+</body>
+</html>
