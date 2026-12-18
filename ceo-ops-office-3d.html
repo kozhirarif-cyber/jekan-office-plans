@@ -35,10 +35,16 @@ button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 #quick{position:fixed;top:16px;left:16px;z-index:5;display:flex;align-items:stretch;gap:8px}
 body.panel-on #quick{display:none}
+#quick{pointer-events:none}#quick>*{pointer-events:auto}
 #mode-quick{display:flex;gap:2px;padding:3px;border-radius:999px;background:#fff;border:1px solid var(--hair);box-shadow:0 4px 16px rgba(20,25,35,.14)}
 #mode-quick button{border:0;background:transparent;border-radius:999px;padding:0 13px;font-size:13px;color:var(--muted);white-space:nowrap}
 #mode-quick button:hover{color:var(--ink)}
 #mode-quick button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+#art-quick{display:flex;align-items:center;gap:1px;padding:3px 6px;border-radius:999px;background:#fff;border:1px solid var(--hair);box-shadow:0 4px 16px rgba(20,25,35,.14)}
+#art-quick button{border:0;background:transparent;padding:0;width:28px;align-self:stretch;display:grid;place-items:center;border-radius:999px}
+#art-quick i{display:block;width:16px;height:16px;border-radius:50%}
+#art-quick button:hover i{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--muted)}
+#art-quick button[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent)}
 #room-quick{border-radius:999px;padding:0 15px;font-size:13px;font-weight:500;background:#fff;border:1px solid var(--hair);white-space:nowrap;box-shadow:0 4px 16px rgba(20,25,35,.14)}
 #room-quick[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);font-weight:600}
 #menu-open{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 16px rgba(20,25,35,.2)}
@@ -92,6 +98,7 @@ select{min-width:0;flex:0 1 190px}
 input[type=number]{width:62px;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;margin:2px 0;accent-color:var(--accent)}
 .big{font-family:var(--display);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 .modebar{padding:10px 12px 11px;border-bottom:1px solid var(--hair);display:grid;gap:7px}
 .hint2{font-size:12px;color:var(--muted);margin:0;line-height:1.45}
 .msg{font-size:12px;color:#8a3a1c;margin:0}
@@ -194,7 +201,10 @@ body.kit-top.kit-on #toast{top:auto;bottom:18px}
   button{min-height:40px;font-size:14px;padding:8px 12px}
   #tour-bar{top:62px;left:12px;transform:none}
   #lock-fab{top:12px;right:12px;min-height:42px}
-  #quick{top:auto;bottom:18px;left:50%;transform:translateX(-50%);gap:6px;width:max-content;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}
+  #quick{top:auto;bottom:18px;left:50%;transform:translateX(-50%);gap:6px;width:max-content;max-width:min(300px,calc(100vw - 16px));flex-wrap:wrap-reverse;justify-content:center}
+  #art-quick{min-height:46px}
+  #art-quick button{width:42px;min-height:40px}
+  #art-quick i{width:20px;height:20px}
   #menu-open{padding:12px 14px;font-size:14px;min-height:46px;gap:7px}
   #menu-open .pillchev{display:none}
   #mode-quick button{padding:0 10px;min-height:40px;font-size:13.5px}
@@ -237,7 +247,7 @@ body.kit-top.kit-on #toast{top:auto;bottom:18px}
 <div id="labels"></div>
 <div id="tip"></div>
 <div id="quick"><button id="menu-open" type="button" aria-controls="panel" aria-expanded="false" aria-label="Expand settings"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg><span>Settings</span><svg class="pillchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-<div id="mode-quick" role="group" aria-label="Furniture layout"><button type="button" data-mode="1" aria-pressed="true">Mode 1</button><button type="button" data-mode="2" aria-pressed="false">Mode 2</button></div><button type="button" id="room-quick" data-view="orbit" aria-pressed="true">Room 1</button></div>
+<div id="mode-quick" role="group" aria-label="Furniture layout"><button type="button" data-mode="1" aria-pressed="true">Mode 1</button><button type="button" data-mode="2" aria-pressed="false">Mode 2</button></div><div id="art-quick" role="group" aria-label="Rug, painting and pillow colors"><button type="button" data-art="blue" aria-pressed="true" aria-label="Blue and olive" title="Blue and olive"><i style="background:#34496a"></i></button><button type="button" data-art="maroon" aria-pressed="false" aria-label="Deep maroon" title="Deep maroon"><i style="background:#5a0f20"></i></button></div><button type="button" id="room-quick" data-view="orbit" aria-pressed="true">Room 1</button></div>
 <button id="lock-fab" type="button" aria-pressed="true" aria-label="Unlock furniture"><svg class="ic-lock" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg><svg class="ic-unlock" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 10h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1V7a5 5 0 0 1 9.6-2l-1.8.9A3 3 0 0 0 9 7z"/></svg><span id="lock-fab-t">Locked</span></button>
 
 <aside id="panel" aria-label="Settings" hidden>
@@ -346,6 +356,12 @@ body.kit-top.kit-on #toast{top:auto;bottom:18px}
             <option value="tub">Leather tub</option>
           </select>
         </label>
+        <div class="stack"><span class="fl" id="art-h">Rug, painting and pillows</span>
+          <div class="sg" role="group" aria-labelledby="art-h">
+            <button type="button" id="art-blue" data-art="blue" aria-pressed="true"><i class="sw" style="background:#34496a"></i>Blue and olive</button>
+            <button type="button" id="art-maroon" data-art="maroon" aria-pressed="false"><i class="sw" style="background:#5a0f20"></i>Deep maroon</button>
+          </div>
+        </div>
       </div></div></div>
     </section>
     <section class="sec" data-sec="room">
@@ -487,9 +503,21 @@ function tileTexture(){
   });
   t.wrapS=t.wrapT=T.RepeatWrapping;return t;
 }
-const rugTex=canvasTex(1024,800,(g,w,h)=>{
-  g.fillStyle='#22324c';g.fillRect(0,0,w,h);
-  const cols=['#1a263b','#34496a','#4f6080','#7d8798','#9aa2ae','#2b3d5c'];
+/* rug and painting: the same artwork in two colourings */
+const ART={
+  blue:{rugBase:'#22324c',rug:['#1a263b','#34496a','#4f6080','#7d8798','#9aa2ae','#2b3d5c'],fleck:'0,10,30',
+    sky:['#2d4a6f','#6f88a6','#304d72'],light:'230,234,240',dark:'20,40,70',mid:'170,185,205',note:'Blue and silver, picks up the rug colours.'},
+  maroon:{rugBase:'#36070f',rug:['#22050c','#470a18','#5a1020','#857370','#aaa19b','#36070f'],fleck:'24,0,6',
+    sky:['#480a18','#742433','#4a0b19'],light:'240,230,226',dark:'44,4,14',mid:'196,150,152',note:'Deep maroon and silver, picks up the rug colours.'}};
+let artColor='blue';const artTex={};
+function artMap(kind){   // drawn once per colour, with the same random marks each time
+  const key=kind+artColor;if(artTex[key])return artTex[key];
+  const keep=seed;seed=ART_SEED[kind];artTex[key]=(kind==='rug'?drawRug:drawPainting)(ART[artColor]);ART_SEED[kind+'End']=seed;seed=keep;return artTex[key];
+}
+const ART_SEED={rug:seed};
+const drawRug=c=>canvasTex(1024,800,(g,w,h)=>{
+  g.fillStyle=c.rugBase;g.fillRect(0,0,w,h);
+  const cols=c.rug;
   const polys=[
     [[0,0],[420,0],[200,380]],[[420,0],[760,0],[560,420]],[[760,0],[1024,0],[1024,300]],
     [[0,380],[200,380],[0,800]],[[200,380],[560,420],[380,800]],[[560,420],[1024,300],[820,800]],
@@ -497,17 +525,18 @@ const rugTex=canvasTex(1024,800,(g,w,h)=>{
     [[420,0],[560,420],[200,380]]
   ];
   polys.forEach((p,i)=>{g.fillStyle=cols[i%cols.length];g.beginPath();g.moveTo(p[0][0],p[0][1]);p.slice(1).forEach(q=>g.lineTo(q[0],q[1]));g.closePath();g.fill();});
-  for(let i=0;i<5000;i++){g.fillStyle=`rgba(${srand()<.5?0:255},${srand()<.5?10:255},${srand()<.5?30:255},${sr(.02,.07)})`;g.fillRect(sr(0,w),sr(0,h),sr(6,40),sr(1,3));}
+  for(let i=0;i<5000;i++){const k=c.fleck.split(',');g.fillStyle=`rgba(${srand()<.5?k[0]:255},${srand()<.5?k[1]:255},${srand()<.5?k[2]:255},${sr(.02,.07)})`;g.fillRect(sr(0,w),sr(0,h),sr(6,40),sr(1,3));}
 });
-const paintTex=canvasTex(1024,576,(g,w,h)=>{
-  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2d4a6f');gr.addColorStop(.55,'#6f88a6');gr.addColorStop(1,'#304d72');
+const drawPainting=c=>canvasTex(1024,576,(g,w,h)=>{
+  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,c.sky[0]);gr.addColorStop(.55,c.sky[1]);gr.addColorStop(1,c.sky[2]);
   g.fillStyle=gr;g.fillRect(0,0,w,h);
   for(let i=0;i<1300;i++){
     const x=sr(0,w),len=sr(40,260),y=sr(-40,h);
-    const pick=srand();g.strokeStyle=pick<.35?`rgba(230,234,240,${sr(.2,.7)})`:pick<.7?`rgba(20,40,70,${sr(.2,.6)})`:`rgba(170,185,205,${sr(.2,.6)})`;
+    const pick=srand();g.strokeStyle=pick<.35?`rgba(${c.light},${sr(.2,.7)})`:pick<.7?`rgba(${c.dark},${sr(.2,.6)})`:`rgba(${c.mid},${sr(.2,.6)})`;
     g.lineWidth=sr(1,4);g.beginPath();g.moveTo(x,y);g.lineTo(x+sr(-3,3),y+len);g.stroke();
   }
 });
+artMap('rug');ART_SEED.painting=seed=ART_SEED.rugEnd;artMap('painting');seed=ART_SEED.paintingEnd;
 function signTexture(){return canvasTex(512,400,(g,w,h)=>{
   const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#d7b465');gr.addColorStop(.5,'#b48a3c');gr.addColorStop(1,'#caa253');
   g.fillStyle=gr;g.fillRect(0,0,w,h);
@@ -743,6 +772,7 @@ try{
     if(saved.mode===2){modeNo=2;modeDefaults();LAY[2]=JSON.parse(JSON.stringify(DEF_BY[2]));Object.assign(RUGS[2],RUG_DEF[2]);}
     if(saved.other&&typeof saved.other==='object'&&saved.other.items)modeStash[3-modeNo]=saved.other;
     if(FLOOR_DESIGNS[saved.floorDesign])floorDesign=saved.floorDesign;
+    if(saved.artColor==='maroon')artColor='maroon';
     if(saved.locks)Object.keys(saved.locks).forEach(k=>{if(saved.locks[k])locks[k]=true;});
     if(['up','down','photo'].includes(saved.blindMode))savedBlind=saved.blindMode;   // blindMode is declared further down
     if(['three','L','chaise'].includes(saved.sofaStyle)){sofaStyle=saved.sofaStyle==='three'?'three':'chaise';computeSofaDefaults();[2].forEach(d=>['sofa','table','chairN','chairS'].forEach(k=>{LAY[d][k]=JSON.parse(JSON.stringify(DEF_BY[d][k]));}));}
@@ -771,7 +801,7 @@ syncRack();
 let groupMem={};const openGroups=new Set();
 if(SAVED){if(Array.isArray(SAVED.openGroups))SAVED.openGroups.forEach(g=>openGroups.add(String(g)));const m=SAVED.groupMem;if(m&&typeof m==='object')Object.keys(m).forEach(g=>{if(Array.isArray(m[g]))groupMem[g]=m[g].filter(k=>typeof k==='string');});}
 let saveTimer=null;
-function save(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(STORE,JSON.stringify({sv:9,deskLen,sofaStyle,dv:DIMS_VERSION,W,D,H,floorDesign,extraPlants,chairStyle,locks,groupMem,openGroups:[...openGroups],blindMode,items2:LAY[2],seating,rug2:RUGS[2],mode:modeNo,other:modeStash[3-modeNo]}));}catch(_){}},250);}
+function save(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(STORE,JSON.stringify({sv:9,artColor,deskLen,sofaStyle,dv:DIMS_VERSION,W,D,H,floorDesign,extraPlants,chairStyle,locks,groupMem,openGroups:[...openGroups],blindMode,items2:LAY[2],seating,rug2:RUGS[2],mode:modeNo,other:modeStash[3-modeNo]}));}catch(_){}},250);}
 
 const ARM={w:0.9,depth:0.9,x:1.36,back:1.4};
 function buildSofa(g,L,seats,pillows){
@@ -803,6 +833,7 @@ function sofaMaterials(){if(sofaMats)return sofaMats;
   const cloth=(base,dark,light,bump,coarse)=>{const map=linenTex(base,dark,light,coarse);return std({map,bumpMap:map,bumpScale:bump,roughness:0.98});};
   sofaMats={linen:cloth('#ccbda9','#a39380','#e8dccb',0.002),boucle:cloth('#d3c7b1','#a99a82','#f3ead9',0.007,true),olive:cloth('#57543a','#383623','#767353',0.002),
     welt:std({color:0xb9aa96,roughness:1}),weltOlive:std({color:0x36341f,roughness:1}),weltCream:std({color:0xbfb29b,roughness:1}),shade:std({color:0x2a2621,roughness:1})};
+  const keep=seed;sofaMats.maroon=cloth('#5a0f20','#33060f','#84303f',0.002);sofaMats.weltMaroon=std({color:0x35070f,roughness:1});seed=keep;
   return sofaMats;
 }
 /* upholstered block: rounded edges, faces that swell by puff {x,y,z} on their + side and nx,nz on the other, slight unevenness, sewn seams round the faces in welts */
@@ -871,8 +902,9 @@ function buildLSofa(g){
   // pillows as in the photo: ivory behind olive at the corner, olive in front of cream by the arm
   const pil=(u,x,y,lean,turn,roll,size,th,dent,mat,wm)=>{const q=new T.Group();q.position.set(x,y,zl-u);q.rotation.order='YZX';q.rotation.set(roll,turn,lean);g.add(q);featherPillow(size,th,dent,mat,wm,q);};
   pil(0.327,0.697,0.379,0.209,1.147,-0.08,0.5,0.17,0.07,M2.boucle,M2.weltCream);
-  pil(0.684,0.593,0.395,0.432,0.736,-0.03,0.47,0.16,0.07,M2.olive,M2.weltOlive);
-  pil(2.386,0.53,0.392,0.483,-0.412,-0.03,0.45,0.16,0.07,M2.olive,M2.weltOlive);
+  const tint=artColor==='maroon'?M2.maroon:M2.olive,tintWelt=artColor==='maroon'?M2.weltMaroon:M2.weltOlive;   // the two colored pillows follow the rug and painting
+  pil(0.684,0.593,0.395,0.432,0.736,-0.03,0.47,0.16,0.07,tint,tintWelt);
+  pil(2.386,0.53,0.392,0.483,-0.412,-0.03,0.45,0.16,0.07,tint,tintWelt);
   pil(2.646,0.485,0.383,0.619,-0.526,-0.04,0.465,0.16,0.07,lin,M2.welt);
 }
 function lenOf(key){if(key==='opsdesk')return deskLen;if(key==='sofa'&&sofaL())return L_SOFA.len;if(key==='chairN'||key==='chairS')return CHAIR_STYLES[chairStyle].d;return key==='sofa'&&seating==='armchairs'?2*ARM.back:ITEMS[key].len;}
@@ -1033,14 +1065,14 @@ const ITEMS={
     return {label:['Guest chairs',new T.Vector3(0.31,0.9,0)]};
   }},
   rug:{name:'Rug',len:1.8,depth:2.3,build(g){
-    const rug=new T.Mesh(new T.PlaneGeometry(2.3,1.8),std({map:rugTex,roughness:1}));rug.material.polygonOffset=true;rug.material.polygonOffsetFactor=-2;rug.material.polygonOffsetUnits=-2;rug.rotation.x=-Math.PI/2;rug.position.set(1.15,0.012,0);rug.receiveShadow=true;g.add(rug);
+    const rug=new T.Mesh(new T.PlaneGeometry(2.3,1.8),std({map:artMap('rug'),roughness:1}));rug.material.polygonOffset=true;rug.material.polygonOffsetFactor=-2;rug.material.polygonOffsetUnits=-2;rug.rotation.x=-Math.PI/2;rug.position.set(1.15,0.012,0);rug.receiveShadow=true;g.add(rug);
     info(rug,'Rug','≈2.30 × 1.80 m','Slightly small for the desk zone: your chair casters sit right at its edge.');
     return {label:['Rug',new T.Vector3(2.05,0.02,0.85)]};
   }},
   sofa:{get name(){return sofaL()?'Sofa (L-shaped, chaise)':'Sofa (3-seater)';},len:2.2,depth:0.9,build(g){
     const body=new T.Group();g.add(body);
     if(sofaL()){buildLSofa(body);
-      info(body,'L-shaped sofa with chaise','310 × 184 cm, 74 cm high','Oatmeal linen on a low base. '+(modeNo===2?'Two seats along the windows, a corner seat, and a long chaise along the painting wall':'Two seats along the balcony glass, a corner seat, and a long chaise along the windows')+' with an arm on its outer side. Ivory, cream and olive pillows. Modelled on your reference photo.');
+      info(body,'L-shaped sofa with chaise','310 × 184 cm, 74 cm high','Oatmeal linen on a low base. '+(modeNo===2?'Two seats along the windows, a corner seat, and a long chaise along the painting wall':'Two seats along the balcony glass, a corner seat, and a long chaise along the windows')+' with an arm on its outer side. Ivory, cream and '+(artColor==='maroon'?'deep maroon':'olive')+' pillows. Modelled on your reference photo.');
       return {label:['L-shaped sofa',new T.Vector3(0.44,0.95,0)]};}
     buildSofa(body,2.2,3,true);
     info(body,'Sofa (3-seater)','≈2.20 × 0.90 m, 82 cm high','Cream fabric, light oak legs. Hang art 15–25 cm above its back; a wider piece (≈1.4 m) would suit this length better.');
@@ -1048,8 +1080,8 @@ const ITEMS={
   }},
   painting:{name:'Painting (16:9)',len:1.64,depth:0.05,wallMounted:true,ph:0.94,build(g){
     box(0.04,0.94,1.64,M.dark,0.02,0,0,g);
-    const pc=new T.Mesh(new T.PlaneGeometry(1.6,0.9),std({map:paintTex,roughness:.8}));pc.rotation.y=Math.PI/2;pc.position.set(0.045,0,0);g.add(pc);
-    info(g,'Painting','1.60 × 0.90 m (16:9), framed 1.64 × 0.94 m','Blue and silver, picks up the rug colours. About ¾ of the sofa width.');
+    const pc=new T.Mesh(new T.PlaneGeometry(1.6,0.9),std({map:artMap('painting'),roughness:.8}));pc.rotation.y=Math.PI/2;pc.position.set(0.045,0,0);g.add(pc);
+    info(g,'Painting','1.60 × 0.90 m (16:9), framed 1.64 × 0.94 m',ART[artColor].note+' About ¾ of the sofa width.');
     return {label:['Painting',new T.Vector3(0.05,0.54,0)]};
   }},
   plant:{name:'Plant',pad:0.1,len:0.6,depth:0.6,build(g){return buildPlant(g,33,'Plant');}},
@@ -1476,7 +1508,7 @@ function build(){
   floor.rotation.x=-Math.PI/2;floor.position.set(W/2,0,D/2);floor.receiveShadow=true;room.add(floor);
   // slab under the whole apartment
   box(APT.x1-APT.x0,0.12,APT.z1-APT.z0,M.wallCut,(APT.x0+APT.x1)/2,-0.061,(APT.z0+APT.z1)/2,room,false);
-  roomRugMesh=new T.Mesh(new T.PlaneGeometry(1,1),std({map:rugTex,roughness:1,metalness:0,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
+  roomRugMesh=new T.Mesh(new T.PlaneGeometry(1,1),std({map:artMap('rug'),roughness:1,metalness:0,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
   roomRugMesh.rotation.x=-Math.PI/2;roomRugMesh.receiveShadow=true;roomRugMesh.userData.roomRug=true;room.add(roomRugMesh);
   info(roomRugMesh,'Room rug','','');
 
@@ -1908,6 +1940,9 @@ function setSofaStyle(st){
   {const P=LAY[2].plant2;if(P.show===wasP)P.show=DEF_BY[2].plant2.show;}
   sofaSel.value=st;clearUndo();build();
 }
+function setArtColor(c){if(!ART[c]||c===artColor)return;artColor=c;syncArtUI();build();}
+function syncArtUI(){document.querySelectorAll('[data-art]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.art===artColor)));}
+document.querySelectorAll('[data-art]').forEach(b=>b.addEventListener('click',()=>setArtColor(b.dataset.art)));syncArtUI();
 const deskIn=document.getElementById('desk-len');
 function syncDeskUI(){const cm=Math.round(deskLen*100);deskIn.value=cm;document.getElementById('desk-out').textContent=cm+' cm';setVal('desk',cm+' cm desk');
   document.querySelectorAll('[data-desk]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.desk===cm)));
